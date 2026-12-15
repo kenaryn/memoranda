@@ -13,7 +13,7 @@ ports:
 docker pull mcr.microsoft.com/mssql/server:2022-latest
 
 [//]: # "Run SQL Server in a container"
-docker run -e 'ACCEPT_EULA=Y' -e 'MSSQL_SA_PASSWORD=YourStrong!Password123' -p 1433:1433 --name sqlserver --hostname sqlserver -d mcr.microsoft.com/mssql/server:2022-latest
+docker run -e 'ACCEPT_EULA=Y' -e 'MSSQL_SA_PASSWORD=IAmFreeNow!411' -p 1433:1433 --name sqlserver --hostname sqlserver -d mcr.microsoft.com/mssql/server:2022-latest
 
 [//]: # "Check all active/running containers"
 docker -ps [-a]
@@ -50,7 +50,7 @@ docker compose restart [service_name]
 [//]: # "Create/start containers; re-create them if config changed (images are already pre-built)"
 docker compose [--build] up -d
 
-[//]: # "Full stop and start (fresh state)"
+[//]: # "Full stop and removal then start a fresh state"
 docker compose down; docker compose up -d
 
 [//]: # "Check if volume exists"
@@ -65,3 +65,23 @@ docker exec -it phpmyadmin-first-try-dbadmin-1 ls /var/www/html
 
 - The official phpmyadmin/phpmyadmin image is built so that is it installed in the web server's document root.
 - Docker credo: "One container, one purpose"
+
+# Connaître l'ip de la machine locale hôte
+ip addr show docker0 | grep "inet " | awk '{print $2}' | cut -d/ -f1
+
+
+-------------
+# Construire une image (avec label) contenant l'application spring boot et son serveur web emarqué
+<!-- docker build -t mon-app-spring:prod . -->
+
+# Exécuter le conteneur
+<!-- docker run -p 8080:8080 mon-app-spring:prod . -->
+
+# Exécuter SQL Server et l'application dans des conteneurs séparés sur le même réseau Docker (recommandé pour la production)
+docker compose up --build -d 
+
+# Arrêter et supprimer les anciens conteneurs (pour éviter les conflits de configuration)
+docker compose down -v
+
+# Vérifier que l'erreur "localhost" a disparu
+docker logs ecole-app --follow
