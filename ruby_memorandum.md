@@ -1,4 +1,10 @@
+# Perls
+The model layer is the gatekeeper between your souce code and your database.
+
 # Lexikon
+- Active Job : framework for declaring jobs and making them run on a variety of queuing backends.
+- Turbo : framework that makes easier building modern and reactive web applications.
+
 - Iterator : a method that return successive elements from some kind of collection :
 ```ruby
 animals = %w[ ant bee cat dog elk ]
@@ -28,6 +34,8 @@ end
 to_collect = Order.find_all_unpaid
 ```
 
+- Fixture : an environment in which you can run a test.
+
 # Classes
 ## Access policy modifier
 - The `private` directive allows only the method to be called within the same instance.
@@ -55,3 +63,18 @@ aurele = Person.new(name: 'Aurèle')
 # Ruby on Rails
 ## DB
 - `bin/rails db:migrate:redo` : undo and reapply the last migration.
+
+# IRB
+## import
+```ruby
+require "minitest"
+include Minitest::Assertions
+
+singleton_class.attr_accessor :assertions
+self.assertions = 0
+
+refute nil
+```
+
+### alias
+`alias assert_not refute`
