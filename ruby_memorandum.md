@@ -2,6 +2,11 @@
 The model layer is the gatekeeper between your souce code and your database.
 
 # Lexikon
+## Design pattern MVC
+- Model : in charge of maintaining the state of the application and the enforcement of the business rules.
+- Controller : orchestrator of the application; receive events from the outside world, interact with the other two.
+- View : responsible for generating the user interface to issue to the browser.
+
 - Active Job : framework for declaring jobs and making them run on a variety of queuing backends.
 - Turbo : framework that makes easier building modern and reactive web applications.
 
@@ -34,7 +39,8 @@ end
 to_collect = Order.find_all_unpaid
 ```
 
-- Fixture : an environment in which you can run a test.
+- Fixture : an environment in which you can run a test. In Rails : a specification of the initial contents of a model under test.
+
 
 # Classes
 ## Access policy modifier
@@ -63,6 +69,7 @@ aurele = Person.new(name: 'Aurèle')
 # Ruby on Rails
 ## DB
 - `bin/rails db:migrate:redo` : undo and reapply the last migration.
+- `bin/rails runner -e <test|development|production> 'puts ActiveRecord::Base.connection_db_config.database` : prints the <environment> database's file location and name.
 
 # IRB
 ## import
@@ -78,3 +85,6 @@ refute nil
 
 ### alias
 `alias assert_not refute`
+
+### Uniqueness
+- You can ensure that a field is unique using `SecureRandom.uuid`
