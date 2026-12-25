@@ -67,9 +67,38 @@ aurele = Person.new(name: 'Aurèle')
 - `a ||= b` to set a default value if the first value is not set : `count ||= 0` defines `count` as 0 if `nil` or `false`.
 
 # Ruby on Rails
+## Dependencies
+
+The Gemfile declares the dependency while the Gemfile.lock locks in the version used by all environments within the project.
+
 ## DB
 - `bin/rails db:migrate:redo` : undo and reapply the last migration.
 - `bin/rails runner -e <test|development|production> 'puts ActiveRecord::Base.connection_db_config.database` : prints the <environment> database's file location and name.
+
+## Flash
+Flash is a global mecanism stored in session and outlives a redirection, whatever may be the target controller.
+
+## Instance variables
+Rails made the instance variables available to the template from its designated controler.
+
+## Unit test and integration test
+```ruby
+test "should not destroy a product with line_items" do
+	# test pass if a 'RecordNotDestroyed' exception is raised
+	# 0. assert_raises() starts to listen the expression within its block
+	assert_raises ActiveRecord::RecordNotDestroyed do
+		# The HTTP request is executed as follows:
+		# 1. fetch 'rails' product in fixture
+		# 2. generate URL /products/:id
+		# 3. send a HTTP DELETE request to this URL
+		# 4. this request triggers destroy() action from 'products_controller'
+		delete product_url(products(:rails))
+	  # 5. assert_raises capture the exception and validates the test
+	
+		assert Product.exists?(products(:rails).id)
+	end
+end
+```
 
 # IRB
 ## import
