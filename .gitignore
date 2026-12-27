@@ -5,3 +5,9 @@
 ~/
 *.odt
 *.txt
+
+# images
+*.png
+*.bmp
+*.jpg
+*.gif

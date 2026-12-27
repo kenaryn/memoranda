@@ -267,6 +267,9 @@ test "should not destroy a product with line_items" do
 end
 ```
 
+## Routes
+`bin/rails routes [-g <pattern>]` to find all [relevant] routes.
+
 # IRB
 ## import
 ```ruby
@@ -312,3 +315,7 @@ The binaries can be reconstructed both by the CI pipeline and programmers by mer
 
 5. Finally, verify that the commit is from now on at a normal size:
 `git diff --cached --stat`
+
+# Ruby on Rails testing
+1. Run a specific test on a specific file :
+`bin/rails test <file>(:<line_number> / -i <test_label_with_underscores>)`

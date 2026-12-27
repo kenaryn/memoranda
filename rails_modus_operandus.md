@@ -37,3 +37,6 @@ bin/bundler-audit
 # Fix properly all indentation-based errors scanned by the Herb linter:
 bundle add herb --group development,test
 bundle exec herb lint --only source-indentation --fix app/views
+
+# Rebuild preprocessor classes (require Puma reboot)
+bin/rails tailwindcss:build
