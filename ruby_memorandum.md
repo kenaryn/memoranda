@@ -195,8 +195,8 @@ to_collect = Order.find_all_unpaid
 - Native extension : library written in C or Rust, compiled in machine code for a specific platform and Ruby API version.
 
 
-### Inlining
-Ruby 4.1.0 makes the ZJIT faster by inlining small methods and the blocks passed to them, which means the calling copies the function's definition in stead of creating a separate set of instructions in memory. 
+### **Inlining**
+Ruby 4.1.0 makes the ZJIT faster by inlining small methods and the blocks passed to them, which means the calling entity copies the method's definition in stead of creating a separate set of instructions in memory. 
 It reduces call-linkage overhead and can expose significant optimizations' opportunies.
 
 
@@ -225,6 +225,15 @@ aurele = Person.new(name: 'Aurèle')
 - `a ||= b` to set a default value if the first value is not set : `count ||= 0` defines `count` as 0 if `nil` or `false`.
 
 # Ruby on Rails
+## Activate **ZJIT** compiler
+1. In 'config/application.rb', after the line `config.load_defaults <version>`, add the following:
+`config.yjit = false`
+
+2. Add an initializer to run zjit at Rails's boot:
+- Create 'config/initializers/zjit.rb' file
+- Add the line `RubyVM::ZJIT.enable`
+
+
 ## Dependencies
 
 The Gemfile declares the dependency while the Gemfile.lock locks in the version used by all environments within the project.
@@ -280,11 +289,13 @@ refute nil
 # git/github related issues
 - *e.g.* un huge commit a failed to be pushed towards the remote repository due to some files (like tailwind binary) that exceeded the 100 MiB limit.
 
-1. Check if this failed push involved only the very last commit:
+1. Verify that there is only one commit not pushed:
 `git log origin/<branch>..head --oneline
 
 2. If that is the case, unmade that very commit:
 git reset --mixed HEAD~1
+
+2. If not, you will have to clean up the history/background of all relevant commits.
 
 3. Add to .gitignore file:
 /.bundle
@@ -297,7 +308,7 @@ git ls-files vendor/bundle
 ```
 *Nota bene*:
 The last command must return no thing.
-The binaries can be reconstructed both by the CI pipeline et programmers by merely running `bundle install` command.
+The binaries can be reconstructed both by the CI pipeline and programmers by merely running `bundle install` command.
 
 5. Finally, verify that the commit is from now on at a normal size:
 `git diff --cached --stat`
